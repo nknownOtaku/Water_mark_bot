@@ -1,4 +1,26 @@
 import os
+import sys
+import subprocess
+
+# ================== AUTO-INSTALL REQUIREMENTS ==================
+REQUIRED = [
+    "pyrogram==2.0.106",
+    "tgcrypto==1.2.5",
+    "ffmpeg-python==0.2.0",
+    "aiofiles==24.1.0",
+    "psutil==7.0.0"
+]
+
+def install_requirements():
+    for pkg in REQUIRED:
+        try:
+            __import__(pkg.split("==")[0])
+        except ImportError:
+            print(f"📦 Installing {pkg}...")
+            subprocess.check_call([sys.executable, "-m", "pip", "install", pkg])
+
+install_requirements()
+import os
 import asyncio
 import time
 from pyrogram import Client, filters
